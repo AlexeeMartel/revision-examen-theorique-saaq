@@ -100,11 +100,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 <script src="data.js"></script>
 <script>
 (() => {
-const EXTRA_KEY = 'revision-saaq-extra';
-let extra = [];
-try { extra = JSON.parse(localStorage.getItem(EXTRA_KEY)) || []; } catch(e) {}
 const BANK = (window.BANK || []).slice();
-extra.forEach(c => { if (!BANK.some(b => b.id === c.id)) BANK.push(c); });
 const CATS = {regles:'Code de la sécurité routière', signalisation:'Signalisation routière', conduite:'Conduite et sécurité',
   illustrations:'Symboles des illustrations d’examen'};
 const EXAM_CATS = ['regles','signalisation','conduite'];
@@ -173,8 +169,19 @@ function home(){
     const L = P.filter(q => q.cat === k); const mm = mastery(L);
     return `<div class="catline"><span>${CATS[k]}</span><span class="small">${mm.pct} % · ${L.length} questions</span>${barHTML(mm.counts, L.length||1)}</div>`;
   }).join('');
-  app.innerHTML = `
+  const welcome = `
   <section class="card">
+    <h2>Les 376 questions officielles de la SAAQ, dans une app faite pour étudier</h2>
+    <p style="margin:0 0 10px">Toutes les questions du jeu-questionnaire de la SAAQ, avec leurs illustrations et leurs explications. Celles que tu rates reviennent jusqu’à ce que tu les maîtrises.</p>
+    <ul style="margin:0 0 16px;padding-left:20px">
+      <li>Tu vois chaque question au moins une fois, au lieu de séries tirées au hasard.</li>
+      <li>Ta maîtrise de chaque partie de l’examen se met à jour à chaque réponse.</li>
+      <li>Gratuit, sans compte, et ta progression reste dans ton navigateur.</li>
+    </ul>
+    <button class="btn primary" id="go-start">Commencer par les nouvelles questions</button>
+  </section>`;
+  app.innerHTML = (S.done ? '' : welcome) + `
+  <section class="card" ${S.done ? '' : 'hidden'}>
     <h2>Ta maîtrise</h2>
     <p class="big" style="margin:0 0 4px">${m.pct} %</p>
     <p class="small" style="margin:0 0 16px">${P.length} questions actives · ${S.done} réponses données</p>
@@ -184,7 +191,7 @@ function home(){
     </div>
   </section>
   <section class="card stack">
-    <button class="btn primary" id="go-study">Réviser</button>
+    <button class="btn ${S.done ? 'primary' : ''}" id="go-study">Réviser</button>
     <button class="btn" id="go-new" ${unseen ? '' : 'disabled'}>Nouvelles questions d’abord (${unseen} jamais vues)</button>
     <button class="btn" id="go-weak" ${weak? '' : 'disabled'}>Mes points faibles (${weak})</button>
     <button class="btn" id="go-exam">Examen blanc de 30 questions</button>
@@ -201,26 +208,9 @@ function home(){
     </details>
   </section>
   <section class="card">
-    <details id="import-box">
-      <summary>Ajouter des questions officielles de la SAAQ</summary>
-      <ol>
-        <li>Glisse ce bouton dans ta barre de favoris de Chrome : <a class="btn" id="bookmarklet" href="#" onclick="return false">Capturer SAAQ</a></li>
-        <li>Ouvre une fenêtre de navigation privée (<kbd>Cmd</kbd> <kbd>Maj</kbd> <kbd>N</kbd>) et va sur testdeconnaissances.saaq.gouv.qc.ca.</li>
-        <li>Choisis une catégorie. Commence par « Conduite et sécurité sur la route - Automobile » : c'est celle qui te manque le plus.</li>
-        <li>Clique sur le favori « Capturer SAAQ ». Un petit encadré apparaît en bas à droite.</li>
-        <li>Réponds aux 30 questions, même au hasard : l'encadré note chaque question et sa bonne réponse.</li>
-        <li>Clique sur « Copier pour l'app » avant de fermer la fenêtre privée, puis colle ici.</li>
-      </ol>
-      <p class="small">Pour une autre série de 30, ferme la fenêtre privée et ouvres-en une nouvelle.</p>
-      <textarea id="import-text" rows="4" style="width:100%;font:13px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)" placeholder="Colle ici le texte copié"></textarea>
-      <div class="row" style="margin-top:10px"><button class="btn primary" id="import-go">Importer</button></div>
-      <p class="small" id="import-msg">${extra.length ? `${extra.length} questions déjà ajoutées par capture.` : ''}</p>
-    </details>
-  </section>
-  <section class="card">
     <details>
       <summary>Comment marche l'algorithme</summary>
-      <p>Après chaque bonne réponse, tu dis à quel point tu étais sûr. Une mauvaise réponse remet la carte à « À revoir ».</p>
+      <p>Après chaque bonne réponse, tu dis comment tu l’as trouvée. Une mauvaise réponse remet la carte à « À revoir ».</p>
       <p>Une carte « À revoir » revient après 3 autres cartes, et elle est tirée 14 fois plus souvent qu'une carte maîtrisée. Une carte maîtrisée attend au moins 50 cartes avant de revenir.</p>
       <p>Raccourcis clavier : <kbd>1</kbd> à <kbd>4</kbd> ou <kbd>A</kbd> à <kbd>D</kbd> pour répondre, puis <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pour ta confiance, <kbd>Entrée</kbd> pour continuer.</p>
       <button class="btn" id="reset" style="margin-top:6px">Effacer ma progression</button>
@@ -228,97 +218,12 @@ function home(){
   </section>`;
   app.querySelectorAll('[data-cat]').forEach(i => i.onchange = () => { S.cat[i.dataset.cat] = i.checked; save(); home(); app.querySelector('details').open = true; });
   app.querySelectorAll('[data-src]').forEach(i => i.onchange = () => { S.src[i.dataset.src] = i.checked; save(); home(); app.querySelector('details').open = true; });
-  document.getElementById('bookmarklet').href = 'javascript:' + encodeURIComponent('(' + captureSAAQ.toString() + ')()');
-  document.getElementById('import-go').onclick = () => {
-    const msg = document.getElementById('import-msg');
-    const r = importCaptured(document.getElementById('import-text').value);
-    if (r.error) { msg.textContent = r.error; return; }
-    home(); document.getElementById('import-box').open = true;
-    document.getElementById('import-msg').textContent = `${r.added} nouvelles questions ajoutées, ${r.known} déjà présentes.`;
-  };
   document.getElementById('go-study').onclick = () => study('all');
+  const gs = document.getElementById('go-start'); if (gs) gs.onclick = () => study('new');
   document.getElementById('go-new').onclick = () => study('new');
   document.getElementById('go-weak').onclick = () => study('weak');
   document.getElementById('go-exam').onclick = () => exam();
   document.getElementById('reset').onclick = () => { if (confirm('Effacer toute ta progression? On ne peut pas annuler.')) { S.cards = {}; S.rep = 0; S.done = 0; save(); home(); } };
-}
-
-// ---------- Capture (favori à lancer sur le site de la SAAQ) ----------
-// Ne fait que lire ce qui s'affiche pendant que tu réponds toi-même. Aucun clic automatique.
-function captureSAAQ(){
-  if (!/saaq\.gouv\.qc\.ca$/.test(location.hostname) && !window.__capTest) { alert('Ouvre d’abord un questionnaire sur testdeconnaissances.saaq.gouv.qc.ca, puis clique sur ce favori.'); return; }
-  if (window.__capSAAQ) { window.__capSAAQ.style.display = 'block'; return; }
-  var KEY = 'capture-saaq', bank = {}, pending = null, added = 0;
-  try { bank = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-  var panel = document.createElement('div');
-  panel.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:2147483647;background:#1b2430;color:#fff;font:15px/1.45 -apple-system,system-ui,sans-serif;padding:14px 16px;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.35);max-width:290px';
-  var bs = 'font:inherit;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;';
-  panel.innerHTML = '<div data-t></div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button data-c style="' + bs + 'background:#5b9be6;color:#0d1117;font-weight:600">Copier pour l’app</button><button data-x style="' + bs + 'background:#2c3440;color:#fff">Cacher</button></div>';
-  document.body.appendChild(panel); window.__capSAAQ = panel;
-  var txt = panel.querySelector('[data-t]');
-  function upd(m){ txt.textContent = (m ? m + ' ' : '') + 'Questions capturées : ' + Object.keys(bank).length + '. Nouvelles dans cette fenêtre : ' + added + '. Copie-les avant de fermer la fenêtre.'; }
-  function clean(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
-  function read(){
-    var r = document.querySelector('.questionnaire .questionnaire-content'); if (!r) return;
-    var code = r.getAttribute('data-textcode');
-    var btns = r.querySelectorAll('.answer ul li button[value]');
-    var good = r.querySelector('li.good');
-    if (btns.length && !good && code && (!pending || pending.code !== code)) {
-      var ans = r.querySelector('.answer'), type = ((ans && ans.className.match(/answer-type-(\w)/)) || [])[1];
-      var qi = r.querySelector('.visual img');
-      pending = { code: code, cat: r.getAttribute('data-categoryname') || r.getAttribute('data-vehiclename') || '', type: type,
-        question: clean((r.querySelector('p.question') || {}).textContent),
-        qimg: (type === 'a' && qi) ? { src: qi.src, alt: qi.alt } : null,
-        answers: [].map.call(btns, function (b) { var im = b.querySelector('.visual img'); return { id: b.value, text: clean((b.querySelector('.text') || {}).textContent), img: im ? { src: im.src, alt: im.alt } : null }; }) };
-    }
-    if (good && pending && !pending.done && pending.code === code) {
-      var gi = good.querySelector('i'), at = r.querySelector('ul.answer-text li.good .text');
-      var expl = clean(gi ? gi.textContent : (at ? at.textContent : ''));
-      var gt = clean((good.querySelector('.text') || {}).textContent).replace(/^(Bonne réponse|Good answer)/, '').replace(expl, '').trim();
-      var gim = good.querySelector('.visual img');
-      // Correspondance exacte d'abord, sinon le plus long début commun (« 1, 2, 3 » ne doit pas devenir « 1 »).
-      var m = gim ? pending.answers.filter(function (a) { return a.img && a.img.src === gim.src; })[0]
-        : (pending.answers.filter(function (a) { return a.text === gt; })[0]
-          || pending.answers.filter(function (a) { return a.text && gt.indexOf(a.text) === 0; }).sort(function (x, y) { return y.text.length - x.text.length; })[0]);
-      if (m) {
-        pending.done = true;
-        if (!bank[code]) added++;
-        bank[code] = { code: pending.code, cat: pending.cat, type: pending.type, question: pending.question, qimg: pending.qimg, answers: pending.answers, goodId: m.id, explication: expl };
-        try { localStorage.setItem(KEY, JSON.stringify(bank)); } catch (e) {}
-        upd();
-      }
-    }
-  }
-  new MutationObserver(read).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'data-textcode'] });
-  panel.querySelector('[data-x]').onclick = function () { panel.style.display = 'none'; };
-  panel.querySelector('[data-c]').onclick = function () {
-    var out = JSON.stringify({ captureSAAQ: 1, questions: Object.keys(bank).map(function (k) { return bank[k]; }) });
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out).then(function () { upd('Copié.'); }, function () { window.prompt('Copie ce texte :', out); });
-    else window.prompt('Copie ce texte :', out);
-  };
-  read(); upd();
-}
-
-function importCaptured(text){
-  let data;
-  try { data = JSON.parse(text.trim()); } catch(e) { return {error:'Ce texte n’est pas reconnu. Recopie-le avec le bouton « Copier pour l’app ».'}; }
-  const list = Array.isArray(data) ? data : (data && data.questions) || [];
-  if (!list.length) return {error:'Aucune question trouvée dans ce texte.'};
-  const CAT = {'Réglementation':'regles','Signalisation routière':'signalisation','Conduite et sécurité sur la route - Automobile':'conduite','Mises en situation illustrées':'regles'};
-  let added = 0, known = 0;
-  list.forEach(r => {
-    if (!r || !r.code || !Array.isArray(r.answers)) return;
-    const idx = r.answers.findIndex(a => a.id === r.goodId); if (idx < 0) return;
-    const id = 'saaq-' + r.code;
-    if (BANK.some(b => b.id === id)) { known++; return; }
-    let cat = CAT[r.cat];
-    if (!cat) cat = (r.type === 'b' || /panneau|signal|feu|flèche|marque|ligne/i.test(r.question)) ? 'signalisation' : 'regles';
-    const card = {id, src:'saaq', cat, q:r.question, img: r.qimg ? r.qimg.src : null,
-      ch: r.answers.map(a => ({t: a.text || '', img: a.img ? a.img.src : null})), ok:[idx], e: r.explication || ''};
-    BANK.push(card); extra.push(card); added++;
-  });
-  try { localStorage.setItem(EXTRA_KEY, JSON.stringify(extra)); } catch(e) {}
-  return {added, known};
 }
 
 // ---------- Choix de la prochaine carte ----------
@@ -418,7 +323,7 @@ function study(mode){
       sessionN++; if (ok) sessionOk++;
       const after = document.getElementById('after');
       after.innerHTML = `<div class="fb ${ok?'ok':'no'}"><strong>${ok ? 'Bonne réponse' : 'Mauvaise réponse'}</strong>${q.e ? esc(nb(q.e)) : ''}</div>` + lookHTML(q) +
-        (ok ? `<div class="conf"><p class="small" style="margin:0 0 8px">À quel point tu étais sûr?</p><div class="row">
+        (ok ? `<div class="conf"><p class="small" style="margin:0 0 8px">Comment tu l’as trouvée?</p><div class="row">
             <button class="btn" data-c="2">1. Coup de chance</button>
             <button class="btn" data-c="3">2. J'ai hésité</button>
             <button class="btn" data-c="${s.c >= 4 ? 5 : 4}">3. Facile</button></div></div>`
