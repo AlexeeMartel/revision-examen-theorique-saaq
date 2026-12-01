@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision examen théorique SAAQ</title>
+<meta name="description" content="Révisez l’examen théorique de la SAAQ (permis classe 5) avec les 376 questions du jeu-questionnaire officiel et la répétition espacée.">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1b2430; --muted:#5b6675; --line:#dde2e8;
+  --accent:#1d5fae; --accent-ink:#ffffff; --accent-soft:#e6eef9;
+  --ok:#1f7a47; --ok-soft:#e5f4eb; --bad:#b3261e; --bad-soft:#fbe9e7;
+  --c1:#c0392b; --c2:#d9822b; --c3:#c9a227; --c4:#6aa84f; --c5:#2e7d4f; --c0:#b8c0ca;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12161c; --card:#1b2129; --ink:#e7ebf0; --muted:#9aa5b3; --line:#2c3440;
+  --accent:#5b9be6; --accent-ink:#0d1117; --accent-soft:#1d2a3b;
+  --ok:#5cc28a; --ok-soft:#173326; --bad:#f2837a; --bad-soft:#3a1d1b; --c0:#3a4350;
+}}
+:root[data-theme="dark"]{
+  --bg:#12161c; --card:#1b2129; --ink:#e7ebf0; --muted:#9aa5b3; --line:#2c3440;
+  --accent:#5b9be6; --accent-ink:#0d1117; --accent-soft:#1d2a3b;
+  --ok:#5cc28a; --ok-soft:#173326; --bad:#f2837a; --bad-soft:#3a1d1b; --c0:#3a4350;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+header h1{font-size:22px;margin:0;cursor:pointer}
+.small{font-size:14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+h2{font-size:19px;margin:0 0 12px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 16px;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+a.btn{color:var(--accent);text-decoration:none;font-weight:600;padding:6px 12px;min-height:0;cursor:grab}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn:disabled{opacity:.5;cursor:default}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.bar{height:10px;background:var(--c0);border-radius:6px;overflow:hidden;display:flex}
+.bar span{display:block;height:100%}
+.catline{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-bottom:14px}
+.catline .bar{grid-column:1/-1}
+.legend{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.legend div{display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+label.opt{display:flex;align-items:center;gap:10px;padding:6px 0}
+label.opt input{width:20px;height:20px}
+details summary{cursor:pointer;font-weight:600}
+/* Question */
+.qmeta{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
+.qtext{font-size:19px;font-weight:600;margin:0 0 14px}
+.qimg{display:block;max-width:100%;max-height:340px;margin:0 auto 16px;border-radius:8px;cursor:zoom-in;background:#fff}
+.qimg[src$=".svg"]{width:180px;height:auto}
+.choices{display:flex;flex-direction:column;gap:10px}
+.choice{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;min-height:52px}
+.choice:hover:not(:disabled){border-color:var(--accent)}
+.choice .k{flex:none;width:28px;height:28px;border-radius:7px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.choice img{max-height:120px;max-width:100%;background:#fff;border-radius:6px}
+.choice.sel{border-color:var(--accent);background:var(--accent-soft)}
+.choice.good{border-color:var(--ok);background:var(--ok-soft)}
+.choice.bad{border-color:var(--bad);background:var(--bad-soft)}
+.choice:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px}
+.fb.ok{background:var(--ok-soft)} .fb.no{background:var(--bad-soft)}
+.fb strong{display:block;margin-bottom:4px}
+.conf{margin-top:14px}
+.conf .row .btn{flex:1 1 140px}
+.hint{margin-top:10px}
+.src{font-size:13px;color:var(--muted)}
+kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:10;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;background:#fff;border-radius:8px}
+.results li{margin-bottom:14px}
+.look{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.look-row{display:flex;gap:16px;flex-wrap:wrap}
+.look figure{margin:0;flex:1 1 140px;max-width:220px}
+.look img{display:block;height:90px;max-width:100%;object-fit:contain;background:#fff;border-radius:6px;padding:4px}
+.look figcaption{font-size:14px;margin-top:6px}
+.pill{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
+.big{font-size:34px;font-weight:700}
+@media (max-width:520px){ .qtext{font-size:18px} .wrap{padding-top:14px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="home-link" title="Accueil">Révision SAAQ</h1>
+    <button class="btn" id="theme" aria-label="Changer le thème">Thème</button>
+  </header>
+  <main id="app"></main>
+  <footer class="small" style="margin-top:28px;line-height:1.6">
+    <p>Questions, explications et illustrations : © Société de l’assurance automobile du Québec, <a href="https://testdeconnaissances.saaq.gouv.qc.ca" style="color:var(--accent)">jeu-questionnaire sur la sécurité routière</a> et <a href="https://saaq.gouv.qc.ca/blob/saaq/documents/publications/guide-visuel-examens-theoriques.pdf" style="color:var(--accent)">Guide visuel pour les examens théoriques</a>. Reproduits sans modification et sans but commercial, comme le permet la <a href="https://saaq.gouv.qc.ca/droits-auteur" style="color:var(--accent)">politique de droits d’auteur de la SAAQ</a>.</p>
+    <p>Projet indépendant, non affilié à la SAAQ. Ta progression reste dans ton navigateur. <a href="https://github.com/AlexeeMartel/revision-examen-theorique-saaq" style="color:var(--accent)">Code source</a></p>
+  </footer>
+</div>
+<div class="zoom" id="zoom"><img alt=""></div>
+<script src="data.js"></script>
+<script>
+(() => {
+const EXTRA_KEY = 'revision-saaq-extra';
+let extra = [];
+try { extra = JSON.parse(localStorage.getItem(EXTRA_KEY)) || []; } catch(e) {}
+const BANK = (window.BANK || []).slice();
+extra.forEach(c => { if (!BANK.some(b => b.id === c.id)) BANK.push(c); });
+const CATS = {regles:'Code de la sécurité routière', signalisation:'Signalisation routière', conduite:'Conduite et sécurité',
+  illustrations:'Symboles des illustrations d’examen'};
+const EXAM_CATS = ['regles','signalisation','conduite'];
+const SRCS = {saaq:'SAAQ (jeu-questionnaire officiel)', guidevisuel:'SAAQ (Guide visuel pour les examens théoriques)'};
+const CONF_LABEL = {0:'Jamais vues',1:'À revoir',2:'Fragiles',3:'En progrès',4:'Solides',5:'Maîtrisées'};
+// Plus la confiance est basse, plus la carte revient souvent et vite.
+const WEIGHT = {0:6, 1:14, 2:8, 3:4, 4:2, 5:1};
+const GAP    = {0:0, 1:3, 2:6, 3:12, 4:25, 5:50};
+const KEY = 'revision-saaq-v1';
+const LETTERS = 'ABCDEFG';
+// Typo québécoise : insécable avant : » % $, aucune espace avant ? ! ;
+const nb = s => String(s||'').replace(/\s+([?!;])/g,'$1').replace(/ ([:»%$])/g,' $1').replace(/« /g,'« ');
+
+let S = load();
+function load(){
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+  s = s || {};
+  s.cards = s.cards || {}; s.rep = s.rep || 0;
+  s.src = Object.assign({saaq:true,guidevisuel:true}, s.src||{});
+  delete s.src.dtc;
+  s.cat = Object.assign({regles:true,signalisation:true,conduite:true,illustrations:true}, s.cat||{});
+  s.streak = s.streak || 0; s.done = s.done || 0;
+  return s;
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+const st = id => S.cards[id] || {c:0,n:0,w:0,last:-999};
+const pool = () => BANK.filter(q => S.src[q.src] && S.cat[q.cat]);
+
+// Thème
+const root = document.documentElement;
+try { const t = localStorage.getItem(KEY+'-theme'); if (t) root.dataset.theme = t; } catch(e) {}
+document.getElementById('theme').onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem(KEY+'-theme', root.dataset.theme); } catch(e) {}
+};
+document.getElementById('home-link').onclick = () => home();
+const zoom = document.getElementById('zoom');
+zoom.onclick = () => zoom.style.display = 'none';
+function openZoom(src){ zoom.querySelector('img').src = src; zoom.style.display = 'flex'; }
+
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let keyHandler = null;
+document.addEventListener('keydown', e => { if (zoom.style.display === 'flex' && e.key === 'Escape') { zoom.style.display='none'; return; } if (keyHandler && !e.metaKey && !e.ctrlKey) keyHandler(e); });
+
+function mastery(list){
+  const counts = [0,0,0,0,0,0]; let sum = 0;
+  list.forEach(q => { const c = st(q.id).c; counts[c]++; sum += c; });
+  return {counts, pct: list.length ? Math.round(100*sum/(5*list.length)) : 0};
+}
+function barHTML(counts, total){
+  const order = [5,4,3,2,1,0];
+  return '<div class="bar">' + order.map(c => counts[c] ? `<span style="width:${100*counts[c]/total}%;background:var(--c${c})" title="${CONF_LABEL[c]} : ${counts[c]}"></span>` : '').join('') + '</div>';
+}
+
+// ---------- Accueil ----------
+function home(){
+  keyHandler = null;
+  const P = pool();
+  const m = mastery(P);
+  const weak = P.filter(q => [1,2].includes(st(q.id).c)).length;
+  const unseen = P.filter(q => st(q.id).c === 0).length;
+  const catLines = Object.keys(CATS).filter(k => S.cat[k]).map(k => {
+    const L = P.filter(q => q.cat === k); const mm = mastery(L);
+    return `<div class="catline"><span>${CATS[k]}</span><span class="small">${mm.pct} % · ${L.length} questions</span>${barHTML(mm.counts, L.length||1)}</div>`;
+  }).join('');
+  app.innerHTML = `
+  <section class="card">
+    <h2>Ta maîtrise</h2>
+    <p class="big" style="margin:0 0 4px">${m.pct} %</p>
+    <p class="small" style="margin:0 0 16px">${P.length} questions actives · ${S.done} réponses données</p>
+    ${catLines || '<p class="small">Aucune catégorie active.</p>'}
+    <div class="legend small">
+      ${[5,4,3,2,1,0].map(c => `<div><span class="dot" style="background:var(--c${c})"></span>${CONF_LABEL[c]} : ${m.counts[c]}</div>`).join('')}
+    </div>
+  </section>
+  <section class="card stack">
+    <button class="btn primary" id="go-study">Réviser</button>
+    <button class="btn" id="go-new" ${unseen ? '' : 'disabled'}>Nouvelles questions d’abord (${unseen} jamais vues)</button>
+    <button class="btn" id="go-weak" ${weak? '' : 'disabled'}>Mes points faibles (${weak})</button>
+    <button class="btn" id="go-exam">Examen blanc de 30 questions</button>
+  </section>
+  <section class="card">
+    <details>
+      <summary>Choisir les catégories et les sources</summary>
+      <p class="small" style="margin-top:12px">Catégories</p>
+      ${Object.entries(CATS).map(([k,v]) => `<label class="opt"><input type="checkbox" data-cat="${k}" ${S.cat[k]?'checked':''}> ${v} (${BANK.filter(q=>q.cat===k).length})</label>`).join('')}
+      <p class="small" style="margin-top:12px">Sources</p>
+      ${Object.entries(SRCS).map(([k,v]) => `<label class="opt"><input type="checkbox" data-src="${k}" ${S.src[k]?'checked':''}> ${v} (${BANK.filter(q=>q.src===k).length})</label>`).join('')}
+      <p class="small">Les questions viennent du jeu-questionnaire officiel de la SAAQ, et les symboles, de son Guide visuel pour les examens théoriques. La SAAQ précise que ce jeu-questionnaire n’est pas une réplique de l’examen théorique.</p>
+      <p class="small">L'examen blanc pige seulement dans les 3 premières catégories, comme le vrai examen.</p>
+    </details>
+  </section>
+  <section class="card">
+    <details id="import-box">
+      <summary>Ajouter des questions officielles de la SAAQ</summary>
+      <ol>
+        <li>Glisse ce bouton dans ta barre de favoris de Chrome : <a class="btn" id="bookmarklet" href="#" onclick="return false">Capturer SAAQ</a></li>
+        <li>Ouvre une fenêtre de navigation privée (<kbd>Cmd</kbd> <kbd>Maj</kbd> <kbd>N</kbd>) et va sur testdeconnaissances.saaq.gouv.qc.ca.</li>
+        <li>Choisis une catégorie. Commence par « Conduite et sécurité sur la route - Automobile » : c'est celle qui te manque le plus.</li>
+        <li>Clique sur le favori « Capturer SAAQ ». Un petit encadré apparaît en bas à droite.</li>
+        <li>Réponds aux 30 questions, même au hasard : l'encadré note chaque question et sa bonne réponse.</li>
+        <li>Clique sur « Copier pour l'app » avant de fermer la fenêtre privée, puis colle ici.</li>
+      </ol>
+      <p class="small">Pour une autre série de 30, ferme la fenêtre privée et ouvres-en une nouvelle.</p>
+      <textarea id="import-text" rows="4" style="width:100%;font:13px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)" placeholder="Colle ici le texte copié"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="import-go">Importer</button></div>
+      <p class="small" id="import-msg">${extra.length ? `${extra.length} questions déjà ajoutées par capture.` : ''}</p>
+    </details>
+  </section>
+  <section class="card">
+    <details>
+      <summary>Comment marche l'algorithme</summary>
+      <p>Après chaque bonne réponse, tu dis à quel point tu étais sûr. Une mauvaise réponse remet la carte à « À revoir ».</p>
+      <p>Une carte « À revoir » revient après 3 autres cartes, et elle est tirée 14 fois plus souvent qu'une carte maîtrisée. Une carte maîtrisée attend au moins 50 cartes avant de revenir.</p>
+      <p>Raccourcis clavier : <kbd>1</kbd> à <kbd>4</kbd> ou <kbd>A</kbd> à <kbd>D</kbd> pour répondre, puis <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pour ta confiance, <kbd>Entrée</kbd> pour continuer.</p>
+      <button class="btn" id="reset" style="margin-top:6px">Effacer ma progression</button>
+    </details>
+  </section>`;
+  app.querySelectorAll('[data-cat]').forEach(i => i.onchange = () => { S.cat[i.dataset.cat] = i.checked; save(); home(); app.querySelector('details').open = true; });
+  app.querySelectorAll('[data-src]').forEach(i => i.onchange = () => { S.src[i.dataset.src] = i.checked; save(); home(); app.querySelector('details').open = true; });
+  document.getElementById('bookmarklet').href = 'javascript:' + encodeURIComponent('(' + captureSAAQ.toString() + ')()');
+  document.getElementById('import-go').onclick = () => {
+    const msg = document.getElementById('import-msg');
+    const r = importCaptured(document.getElementById('import-text').value);
+    if (r.error) { msg.textContent = r.error; return; }
+    home(); document.getElementById('import-box').open = true;
+    document.getElementById('import-msg').textContent = `${r.added} nouvelles questions ajoutées, ${r.known} déjà présentes.`;
+  };
+  document.getElementById('go-study').onclick = () => study('all');
+  document.getElementById('go-new').onclick = () => study('new');
+  document.getElementById('go-weak').onclick = () => study('weak');
+  document.getElementById('go-exam').onclick = () => exam();
+  document.getElementById('reset').onclick = () => { if (confirm('Effacer toute ta progression? On ne peut pas annuler.')) { S.cards = {}; S.rep = 0; S.done = 0; save(); home(); } };
+}
+
+// ---------- Capture (favori à lancer sur le site de la SAAQ) ----------
+// Ne fait que lire ce qui s'affiche pendant que tu réponds toi-même. Aucun clic automatique.
+function captureSAAQ(){
+  if (!/saaq\.gouv\.qc\.ca$/.test(location.hostname) && !window.__capTest) { alert('Ouvre d’abord un questionnaire sur testdeconnaissances.saaq.gouv.qc.ca, puis clique sur ce favori.'); return; }
+  if (window.__capSAAQ) { window.__capSAAQ.style.display = 'block'; return; }
+  var KEY = 'capture-saaq', bank = {}, pending = null, added = 0;
+  try { bank = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  var panel = document.createElement('div');
+  panel.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:2147483647;background:#1b2430;color:#fff;font:15px/1.45 -apple-system,system-ui,sans-serif;padding:14px 16px;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.35);max-width:290px';
+  var bs = 'font:inherit;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;';
+  panel.innerHTML = '<div data-t></div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button data-c style="' + bs + 'background:#5b9be6;color:#0d1117;font-weight:600">Copier pour l’app</button><button data-x style="' + bs + 'background:#2c3440;color:#fff">Cacher</button></div>';
+  document.body.appendChild(panel); window.__capSAAQ = panel;
+  var txt = panel.querySelector('[data-t]');
+  function upd(m){ txt.textContent = (m ? m + ' ' : '') + 'Questions capturées : ' + Object.keys(bank).length + '. Nouvelles dans cette fenêtre : ' + added + '. Copie-les avant de fermer la fenêtre.'; }
+  function clean(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
+  function read(){
+    var r = document.querySelector('.questionnaire .questionnaire-content'); if (!r) return;
+    var code = r.getAttribute('data-textcode');
+    var btns = r.querySelectorAll('.answer ul li button[value]');
+    var good = r.querySelector('li.good');
+    if (btns.length && !good && code && (!pending || pending.code !== code)) {
+      var ans = r.querySelector('.answer'), type = ((ans && ans.className.match(/answer-type-(\w)/)) || [])[1];
+      var qi = r.querySelector('.visual img');
+      pending = { code: code, cat: r.getAttribute('data-categoryname') || r.getAttribute('data-vehiclename') || '', type: type,
+        question: clean((r.querySelector('p.question') || {}).textContent),
+        qimg: (type === 'a' && qi) ? { src: qi.src, alt: qi.alt } : null,
+        answers: [].map.call(btns, function (b) { var im = b.querySelector('.visual img'); return { id: b.value, text: clean((b.querySelector('.text') || {}).textContent), img: im ? { src: im.src, alt: im.alt } : null }; }) };
+    }
+    if (good && pending && !pending.done && pending.code === code) {
+      var gi = good.querySelector('i'), at = r.querySelector('ul.answer-text li.good .text');
+      var expl = clean(gi ? gi.textContent : (at ? at.textContent : ''));
+      var gt = clean((good.querySelector('.text') || {}).textContent).replace(/^(Bonne réponse|Good answer)/, '').replace(expl, '').trim();
+      var gim = good.querySelector('.visual img');
+      // Correspondance exacte d'abord, sinon le plus long début commun (« 1, 2, 3 » ne doit pas devenir « 1 »).
+      var m = gim ? pending.answers.filter(function (a) { return a.img && a.img.src === gim.src; })[0]
+        : (pending.answers.filter(function (a) { return a.text === gt; })[0]
+          || pending.answers.filter(function (a) { return a.text && gt.indexOf(a.text) === 0; }).sort(function (x, y) { return y.text.length - x.text.length; })[0]);
+      if (m) {
+        pending.done = true;
+        if (!bank[code]) added++;
+        bank[code] = { code: pending.code, cat: pending.cat, type: pending.type, question: pending.question, qimg: pending.qimg, answers: pending.answers, goodId: m.id, explication: expl };
+        try { localStorage.setItem(KEY, JSON.stringify(bank)); } catch (e) {}
+        upd();
+      }
+    }
+  }
+  new MutationObserver(read).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'data-textcode'] });
+  panel.querySelector('[data-x]').onclick = function () { panel.style.display = 'none'; };
+  panel.querySelector('[data-c]').onclick = function () {
+    var out = JSON.stringify({ captureSAAQ: 1, questions: Object.keys(bank).map(function (k) { return bank[k]; }) });
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out).then(function () { upd('Copié.'); }, function () { window.prompt('Copie ce texte :', out); });
+    else window.prompt('Copie ce texte :', out);
+  };
+  read(); upd();
+}
+
+function importCaptured(text){
+  let data;
+  try { data = JSON.parse(text.trim()); } catch(e) { return {error:'Ce texte n’est pas reconnu. Recopie-le avec le bouton « Copier pour l’app ».'}; }
+  const list = Array.isArray(data) ? data : (data && data.questions) || [];
+  if (!list.length) return {error:'Aucune question trouvée dans ce texte.'};
+  const CAT = {'Réglementation':'regles','Signalisation routière':'signalisation','Conduite et sécurité sur la route - Automobile':'conduite','Mises en situation illustrées':'regles'};
+  let added = 0, known = 0;
+  list.forEach(r => {
+    if (!r || !r.code || !Array.isArray(r.answers)) return;
+    const idx = r.answers.findIndex(a => a.id === r.goodId); if (idx < 0) return;
+    const id = 'saaq-' + r.code;
+    if (BANK.some(b => b.id === id)) { known++; return; }
+    let cat = CAT[r.cat];
+    if (!cat) cat = (r.type === 'b' || /panneau|signal|feu|flèche|marque|ligne/i.test(r.question)) ? 'signalisation' : 'regles';
+    const card = {id, src:'saaq', cat, q:r.question, img: r.qimg ? r.qimg.src : null,
+      ch: r.answers.map(a => ({t: a.text || '', img: a.img ? a.img.src : null})), ok:[idx], e: r.explication || ''};
+    BANK.push(card); extra.push(card); added++;
+  });
+  try { localStorage.setItem(EXTRA_KEY, JSON.stringify(extra)); } catch(e) {}
+  return {added, known};
+}
+
+// ---------- Choix de la prochaine carte ----------
+function pickNext(list, currentId){
+  const cand = list.filter(q => q.id !== currentId);
+  if (!cand.length) return list[0];
+  const ready = cand.filter(q => { const s = st(q.id); return s.c === 0 || S.rep - s.last >= GAP[s.c]; });
+  // Part des nouvelles cartes : réduite quand des cartes vues attendent, encore plus s'il y a beaucoup de points faibles.
+  const fresh = ready.filter(q => st(q.id).c === 0), seen = ready.filter(q => st(q.id).c > 0);
+  if (fresh.length && seen.length){
+    const weak = list.filter(q => [1,2].includes(st(q.id).c)).length;
+    const pNew = weak >= 15 ? 0.15 : weak >= 6 ? 0.3 : 0.45;
+    return weightedPick(Math.random() < pNew ? fresh : seen);
+  }
+  return ready.length ? weightedPick(ready) : cand.slice().sort((a,b) => (GAP[st(a.id).c] - (S.rep - st(a.id).last)) - (GAP[st(b.id).c] - (S.rep - st(b.id).last)))[0];
+}
+function weightedPick(ready){
+  {
+    // Les questions officielles de la SAAQ pèsent double.
+    let tot = 0; const w = ready.map(q => (tot += WEIGHT[st(q.id).c] * (q.src === 'saaq' ? 2 : 1)));
+    const r = Math.random()*tot; return ready[w.findIndex(x => x > r)];
+  }
+}
+function record(q, conf){
+  const s = st(q.id);
+  s.c = conf; s.n++; if (conf === 1) s.w++; s.last = S.rep++;
+  S.cards[q.id] = s; S.done++; save();
+}
+
+// ---------- Rendu d'une question ----------
+function shuffled(q){
+  const idx = q.ch.map((_,i)=>i);
+  for (let i = idx.length-1; i>0; i--){ const j = Math.floor(Math.random()*(i+1)); [idx[i],idx[j]] = [idx[j],idx[i]]; }
+  return idx;
+}
+function questionHTML(q, order, head){
+  const multi = q.ok.length > 1;
+  return `<section class="card" id="qcard">
+    <div class="qmeta small"><span>${head}</span><span>${CATS[q.cat]}</span></div>
+    <p class="qtext">${esc(nb(q.q))}</p>
+    ${q.img ? `<img class="qimg" src="${esc(q.img)}" alt="Illustration de la question">` : ''}
+    ${multi ? '<p class="small" style="margin-top:-4px">Plusieurs bonnes réponses : coche-les toutes, puis valide.</p>' : ''}
+    <div class="choices">${order.map((i,k) => `<button class="choice" data-i="${i}"><span class="k">${LETTERS[k]}</span><span>${q.ch[i].img ? `<img src="${esc(q.ch[i].img)}" alt="Choix ${LETTERS[k]}">` : ''}${esc(nb(q.ch[i].t))}</span></button>`).join('')}</div>
+    ${multi ? '<div class="row" style="margin-top:12px"><button class="btn primary" id="validate">Valider</button></div>' : ''}
+    ${q.h ? '<div class="hint"><button class="btn" id="hint">Un indice</button></div>' : ''}
+    <div id="after"></div>
+    <p class="src" style="margin:14px 0 0">Source : ${SRCS[q.src]}</p>
+  </section>`;
+}
+function wireQuestion(q, order, onAnswer){
+  const card = document.getElementById('qcard');
+  const img = card.querySelector('.qimg'); if (img) img.onclick = () => openZoom(img.src);
+  const btns = [...card.querySelectorAll('.choice')];
+  const multi = q.ok.length > 1; const picked = new Set(); let done = false;
+  const finish = () => { if (done) return; done = true; btns.forEach(b => b.disabled = true); const v = card.querySelector('#validate'); if (v) v.disabled = true; onAnswer([...picked], btns); };
+  btns.forEach(b => b.onclick = () => {
+    if (done) return; const i = +b.dataset.i;
+    if (multi){ picked.has(i) ? picked.delete(i) : picked.add(i); b.classList.toggle('sel'); }
+    else { picked.add(i); b.classList.add('sel'); finish(); }
+  });
+  const v = card.querySelector('#validate'); if (v) v.onclick = () => picked.size && finish();
+  const h = card.querySelector('#hint'); if (h) h.onclick = () => { h.outerHTML = `<p class="small">Indice : ${esc(nb(q.h))}</p>`; };
+  return { press(k){ const n = '1234567'.indexOf(k) >= 0 ? '1234567'.indexOf(k) : 'abcdefg'.indexOf(k.toLowerCase()); if (!done && n >= 0 && btns[n]) btns[n].click(); else if (!done && multi && k === 'Enter') v.click(); }, isDone: () => done };
+}
+function lookHTML(q){
+  if (!q.look || !q.look.length) return '';
+  return `<div class="look"><p class="small" style="margin:0 0 8px">À ne pas confondre avec :</p><div class="look-row">${q.look.map(l =>
+    `<figure><img src="${esc(l.img)}" alt=""><figcaption>${esc(nb(l.t))}</figcaption></figure>`).join('')}</div></div>`;
+}
+const isRight = (q, picked) => picked.length === q.ok.length && picked.every(i => q.ok.includes(i));
+
+// ---------- Mode révision ----------
+function study(mode){
+  let current = null; let sessionN = 0, sessionOk = 0;
+  const list = () => mode === 'weak' ? pool().filter(q => [1,2].includes(st(q.id).c)) : pool();
+  // Mode « nouvelles d'abord » : cartes jamais vues en priorité, avec 1 chance sur 5 de revoir une erreur récente.
+  function pickNew(L, curId){
+    const due = L.filter(q => q.id !== curId && st(q.id).c === 1 && S.rep - st(q.id).last >= GAP[1]);
+    const fresh = L.filter(q => q.id !== curId && st(q.id).c === 0);
+    if (due.length && (Math.random() < 0.2 || !fresh.length)) return weightedPick(due);
+    return fresh.length ? weightedPick(fresh) : null;
+  }
+  function next(){
+    const L = list();
+    const empty = msg => { app.innerHTML = `<section class="card"><h2>Bravo</h2><p>${msg}</p><button class="btn primary" id="back">Retour</button></section>`; document.getElementById('back').onclick = home; keyHandler = null; };
+    if (!L.length){ empty('Plus aucun point faible dans ta sélection.'); return; }
+    if (mode === 'new'){ current = pickNew(L, current && current.id); if (!current){ empty('Tu as vu toutes les questions de ta sélection. Passe en mode Réviser pour consolider.'); return; } }
+    else current = pickNext(L, current && current.id);
+    const q = current, order = shuffled(q), s = st(q.id);
+    const head = `${mode==='weak' ? 'Points faibles' : mode==='new' ? 'Nouvelles d’abord' : 'Révision'} · ${sessionN} faites · ${sessionN ? Math.round(100*sessionOk/sessionN) : 0} % de bonnes`;
+    app.innerHTML = questionHTML(q, order, head) + `<div class="row"><button class="btn" id="stop">Terminer la séance</button><span class="small" style="align-self:center">Cette carte : ${['jamais vue','à revoir','fragile','en progrès','solide','maîtrisée'][s.c]}</span></div>`;
+    document.getElementById('stop').onclick = home;
+    let step = 'answer', confBtns = [];
+    const ctl = wireQuestion(q, order, (picked, btns) => {
+      const ok = isRight(q, picked);
+      btns.forEach(b => { const i = +b.dataset.i; if (q.ok.includes(i)) b.classList.add('good'); else if (picked.includes(i)) b.classList.add('bad'); });
+      sessionN++; if (ok) sessionOk++;
+      const after = document.getElementById('after');
+      after.innerHTML = `<div class="fb ${ok?'ok':'no'}"><strong>${ok ? 'Bonne réponse' : 'Mauvaise réponse'}</strong>${q.e ? esc(nb(q.e)) : ''}</div>` + lookHTML(q) +
+        (ok ? `<div class="conf"><p class="small" style="margin:0 0 8px">À quel point tu étais sûr?</p><div class="row">
+            <button class="btn" data-c="2">1. Coup de chance</button>
+            <button class="btn" data-c="3">2. J'ai hésité</button>
+            <button class="btn" data-c="${s.c >= 4 ? 5 : 4}">3. Facile</button></div></div>`
+           : `<div class="row" style="margin-top:14px"><button class="btn primary" id="next">Suivante</button></div>`);
+      if (ok){ step = 'conf'; confBtns = [...after.querySelectorAll('[data-c]')]; confBtns.forEach(b => b.onclick = () => { record(q, +b.dataset.c); next(); }); }
+      else { record(q, 1); step = 'next'; document.getElementById('next').onclick = next; document.getElementById('next').focus(); }
+      after.scrollIntoView({behavior:'smooth', block:'nearest'});
+    });
+    keyHandler = e => {
+      if (step === 'answer') ctl.press(e.key);
+      else if (step === 'conf' && '123'.includes(e.key) && e.key) { e.preventDefault(); confBtns[+e.key-1].click(); }
+      else if (step === 'next' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); next(); }
+    };
+    window.scrollTo({top:0});
+  }
+  next();
+}
+
+// ---------- Examen blanc ----------
+function exam(){
+  const P = pool().filter(q => EXAM_CATS.includes(q.cat)); const N = 30; const per = Math.floor(N / 3);
+  const shuffle = a => a.map(x => [Math.random(), x]).sort((a,b) => a[0]-b[0]).map(x => x[1]);
+  let picks = [];
+  EXAM_CATS.forEach(k => picks.push(...shuffle(P.filter(q => q.cat === k)).slice(0, per)));
+  const rest = shuffle(P.filter(q => !picks.includes(q)));
+  picks.push(...rest.slice(0, N - picks.length));
+  picks = shuffle(picks);
+  if (!picks.length){ home(); return; }
+  const answers = [];
+  let i = 0;
+  function show(){
+    const q = picks[i], order = shuffled(q);
+    app.innerHTML = questionHTML(q, order, `Examen blanc · question ${i+1} sur ${picks.length}`) + `<div class="row"><button class="btn" id="stop">Abandonner</button></div>`;
+    document.getElementById('stop').onclick = () => confirm('Abandonner l’examen blanc?') && home();
+    const ctl = wireQuestion(q, order, picked => { answers.push({q, picked, ok: isRight(q, picked)}); i++; setTimeout(() => i < picks.length ? show() : results(), 250); });
+    keyHandler = e => ctl.press(e.key);
+    window.scrollTo({top:0});
+  }
+  function results(){
+    keyHandler = null;
+    answers.forEach(a => { const s = st(a.q.id); record(a.q, a.ok ? Math.max(s.c, 3) : 1); });
+    const good = answers.filter(a => a.ok).length;
+    const bySec = EXAM_CATS.map(k => { const A = answers.filter(a => a.q.cat === k); const g = A.filter(a => a.ok).length; return A.length ? `<div class="catline"><span>${CATS[k]}</span><span class="small">${g} sur ${A.length} · ${Math.round(100*g/A.length)} %</span></div>` : ''; }).join('');
+    const missed = answers.filter(a => !a.ok);
+    app.innerHTML = `<section class="card">
+      <h2>Résultat</h2>
+      <p class="big" style="margin:0">${good} sur ${answers.length}</p>
+      <p class="small" style="margin:0 0 16px">${Math.round(100*good/answers.length)} % · repère utilisé : 75 % dans chaque section</p>
+      ${bySec}
+      <div class="row"><button class="btn primary" id="again">Refaire un examen</button><button class="btn" id="back">Accueil</button>${missed.length ? '<button class="btn" id="weak">Réviser mes erreurs</button>' : ''}</div>
+    </section>
+    ${missed.length ? `<section class="card"><h2>Tes erreurs</h2><ol class="results">${missed.map(a => `<li><strong>${esc(nb(a.q.q))}</strong><br>
+      ${a.q.img ? `<img class="qimg" style="max-height:160px;margin:8px 0" src="${esc(a.q.img)}" alt="">` : ''}
+      <span class="small">Ta réponse : ${a.picked.map(i => esc(a.q.ch[i].t) || 'image').join(', ')}</span><br>
+      Bonne réponse : ${a.q.ok.map(i => a.q.ch[i].img ? `<img src="${esc(a.q.ch[i].img)}" alt="" style="max-height:60px;vertical-align:middle;background:#fff">` : esc(nb(a.q.ch[i].t))).join(', ')}<br>
+      <span class="small">${esc(nb(a.q.e))}</span></li>`).join('')}</ol></section>` : ''}`;
+    app.querySelectorAll('.qimg').forEach(im => im.onclick = () => openZoom(im.src));
+    document.getElementById('again').onclick = exam;
+    document.getElementById('back').onclick = home;
+    const w = document.getElementById('weak'); if (w) w.onclick = () => study('weak');
+    window.scrollTo({top:0});
+  }
+  show();
+}
+
+home();
+})();
+</script>
+</body>
+</html>
