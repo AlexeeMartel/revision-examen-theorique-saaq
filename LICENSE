@@ -6,7 +6,10 @@ This license applies to the source code of this project (index.html, its
 JavaScript and CSS). It does not apply to the questions, explanations and
 illustrations in data.js and img/, which are © Société de l'assurance
 automobile du Québec and reproduced under its copyright policy
-(https://saaq.gouv.qc.ca/droits-auteur).
+(https://saaq.gouv.qc.ca/droits-auteur). It does not apply either to the road
+sign images in img/panneaux/, which are © Gouvernement du Québec, 2026, and
+reproduced with the authorization of the Ministère des Transports et de la
+Mobilité durable.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

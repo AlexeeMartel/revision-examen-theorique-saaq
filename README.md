@@ -1,6 +1,6 @@
 # Révision pour l’examen théorique de la SAAQ (permis classe 5)
 
-Les **376 questions du jeu-questionnaire officiel de la SAAQ**, avec leurs illustrations et leurs explications, dans une app faite pour étudier. Les questions que tu rates reviennent jusqu’à ce que tu les maîtrises, et tu sais à tout moment où tu en es dans chaque partie de l’examen.
+Les **376 questions du jeu-questionnaire officiel de la SAAQ**, avec leurs illustrations et leurs explications, dans une app faite pour étudier. En prime, les **439 panneaux de signalisation** des affiches officielles du Québec. Les questions que tu rates reviennent jusqu’à ce que tu les maîtrises, et tu sais à tout moment où tu en es dans chaque partie de l’examen.
 
 **Utiliser l’app en ligne : https://alexeemartel.github.io/revision-examen-theorique-saaq/**
 
@@ -33,9 +33,14 @@ Je l’ai créée pour réviser la veille de mon propre examen théorique, parce
 | Code de la sécurité routière (avec les mises en situation illustrées) | 85 |
 | Signalisation routière | 60 |
 | Conduite et sécurité | 231 |
+| Panneaux de danger (jaunes) | 125 |
+| Panneaux de prescription | 159 |
+| Panneaux de travaux (orange) | 155 |
 | Symboles des illustrations d’examen (Guide visuel de la SAAQ) | 18 |
 
 Chaque question vient avec la bonne réponse et l’explication officielle de la SAAQ. Les 3 premières sections correspondent aux 3 parties de l’examen théorique.
+
+Pour chaque panneau, tu choisis sa signification parmi 4 noms officiels de panneaux qui se ressemblent. Après ta réponse, l’app montre 2 panneaux voisins côte à côte, pour que tu apprennes à les distinguer. Les panneaux ne font pas partie de l’examen blanc, qui reste fidèle aux 3 parties de la SAAQ.
 
 ## Les 4 modes de révision
 
@@ -81,6 +86,8 @@ Chaque bonne réponse a été contrôlée. Sur le site de la SAAQ, la bonne rép
 
 Questions, explications et illustrations : © Société de l’assurance automobile du Québec, tirées du [jeu-questionnaire sur la sécurité routière](https://testdeconnaissances.saaq.gouv.qc.ca) et du [Guide visuel pour les examens théoriques](https://saaq.gouv.qc.ca/blob/saaq/documents/publications/guide-visuel-examens-theoriques.pdf). Elles sont reproduites sans modification et sans but commercial, comme le permet la [politique de droits d’auteur de la SAAQ](https://saaq.gouv.qc.ca/droits-auteur).
 
-Ce projet est indépendant et n’est pas affilié à la SAAQ. La SAAQ précise que son jeu-questionnaire n’est pas une réplique de l’examen théorique : pour te préparer, consulte aussi le *Guide de la route* et *Conduire un véhicule de promenade*, offerts gratuitement sur son site.
+Panneaux de signalisation : © Gouvernement du Québec, 2026. Ils sont tirés des affiches [La signalisation routière au Québec](https://www.quebec.ca/transports/circulation-securite-routiere/signalisation-routiere/panneaux) (avril 2026) du ministère des Transports et de la Mobilité durable, et reproduits avec l’autorisation du ministère, reçue le 2 décembre 2026.
 
-Le code de l’app est sous [licence MIT](LICENSE). Cette licence ne s’applique pas au contenu de la SAAQ.
+Ce projet est indépendant et n’est affilié ni à la SAAQ ni au ministère des Transports. La SAAQ précise que son jeu-questionnaire n’est pas une réplique de l’examen théorique : pour te préparer, consulte aussi le *Guide de la route* et *Conduire un véhicule de promenade*, offerts gratuitement sur son site.
+
+Le code de l’app est sous [licence MIT](LICENSE). Cette licence ne s’applique pas au contenu de la SAAQ ni aux panneaux du gouvernement du Québec.
