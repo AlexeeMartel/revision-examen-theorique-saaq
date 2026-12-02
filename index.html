@@ -93,7 +93,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   <main id="app"></main>
   <footer class="small" style="margin-top:28px;line-height:1.6">
     <p>Questions, explications et illustrations : © Société de l’assurance automobile du Québec, <a href="https://testdeconnaissances.saaq.gouv.qc.ca" style="color:var(--accent)">jeu-questionnaire sur la sécurité routière</a> et <a href="https://saaq.gouv.qc.ca/blob/saaq/documents/publications/guide-visuel-examens-theoriques.pdf" style="color:var(--accent)">Guide visuel pour les examens théoriques</a>. Reproduits sans modification et sans but commercial, comme le permet la <a href="https://saaq.gouv.qc.ca/droits-auteur" style="color:var(--accent)">politique de droits d’auteur de la SAAQ</a>.</p>
-    <p>Panneaux de signalisation : © Gouvernement du Québec, 2026, tirés des affiches <a href="https://www.quebec.ca/transports/circulation-securite-routiere/signalisation-routiere/panneaux" style="color:var(--accent)">La signalisation routière au Québec</a> du ministère des Transports et de la Mobilité durable, reproduits avec son autorisation.</p>
+    <p>Panneaux et marques sur la chaussée : © Gouvernement du Québec, 2026, tirés des affiches <a href="https://www.quebec.ca/transports/circulation-securite-routiere/signalisation-routiere/panneaux" style="color:var(--accent)">La signalisation routière au Québec</a> et du <a href="https://www.rsr.transports.gouv.qc.ca/" style="color:var(--accent)">Répertoire des dispositifs de signalisation routière du Québec</a> du ministère des Transports et de la Mobilité durable, reproduits avec son autorisation.</p>
     <p>Projet indépendant, non affilié à la SAAQ ni au ministère des Transports. Ta progression reste dans ton navigateur. <a href="https://github.com/AlexeeMartel/revision-examen-theorique-saaq" style="color:var(--accent)">Code source</a></p>
   </footer>
 </div>
@@ -103,7 +103,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 (() => {
 const BANK = (window.BANK || []).slice();
 const CATS = {regles:'Code de la sécurité routière', signalisation:'Signalisation routière', conduite:'Conduite et sécurité',
-  'pan-danger':'Panneaux de danger (jaunes)', 'pan-prescription':'Panneaux de prescription', 'pan-travaux':'Panneaux de travaux (orange)',
+  'pan-danger':'Panneaux de danger (jaunes)', 'pan-prescription':'Panneaux de prescription', 'pan-travaux':'Panneaux de travaux (orange)', 'pan-indication':'Panneaux d’indication (verts, bleus, bruns)', marques:'Marques sur la chaussée',
   illustrations:'Symboles des illustrations d’examen'};
 const EXAM_CATS = ['regles','signalisation','conduite'];
 const SRCS = {saaq:'SAAQ (jeu-questionnaire officiel)', guidevisuel:'SAAQ (Guide visuel pour les examens théoriques)', mtmd:'Transports Québec, © Gouvernement du Québec, 2026'};
@@ -124,7 +124,7 @@ function load(){
   s.cards = s.cards || {}; s.rep = s.rep || 0;
   s.src = Object.assign({saaq:true,guidevisuel:true,mtmd:true}, s.src||{});
   delete s.src.dtc;
-  s.cat = Object.assign({regles:true,signalisation:true,conduite:true,'pan-danger':true,'pan-prescription':true,'pan-travaux':true,illustrations:true}, s.cat||{});
+  s.cat = Object.assign({regles:true,signalisation:true,conduite:true,'pan-danger':true,'pan-prescription':true,'pan-travaux':true,'pan-indication':true,marques:true,illustrations:true}, s.cat||{});
   s.streak = s.streak || 0; s.done = s.done || 0;
   return s;
 }
@@ -177,7 +177,7 @@ function home(){
     <p style="margin:0 0 10px">Toutes les questions du jeu-questionnaire de la SAAQ, avec leurs illustrations et leurs explications. Celles que tu rates reviennent jusqu’à ce que tu les maîtrises.</p>
     <ul style="margin:0 0 16px;padding-left:20px">
       <li>Tu vois chaque question au moins une fois, au lieu de séries tirées au hasard.</li>
-      <li>En prime, les 439 panneaux de signalisation du Québec, avec ceux qui se ressemblent côte à côte.</li>
+      <li>En prime, 581 panneaux de signalisation du Québec et 18 marques sur la chaussée, avec ceux qui se ressemblent côte à côte.</li>
       <li>Ta maîtrise de chaque partie de l’examen se met à jour à chaque réponse.</li>
       <li>Gratuit, sans compte, et ta progression reste dans ton navigateur.</li>
     </ul>
@@ -206,7 +206,7 @@ function home(){
       ${Object.entries(CATS).map(([k,v]) => `<label class="opt"><input type="checkbox" data-cat="${k}" ${S.cat[k]?'checked':''}> ${v} (${BANK.filter(q=>q.cat===k).length})</label>`).join('')}
       <p class="small" style="margin-top:12px">Sources</p>
       ${Object.entries(SRCS).map(([k,v]) => `<label class="opt"><input type="checkbox" data-src="${k}" ${S.src[k]?'checked':''}> ${v} (${BANK.filter(q=>q.src===k).length})</label>`).join('')}
-      <p class="small">Les questions viennent du jeu-questionnaire officiel de la SAAQ, et les symboles, de son Guide visuel pour les examens théoriques. Les panneaux viennent des affiches 2026 du ministère des Transports (© Gouvernement du Québec, 2026). La SAAQ précise que ce jeu-questionnaire n’est pas une réplique de l’examen théorique.</p>
+      <p class="small">Les questions viennent du jeu-questionnaire officiel de la SAAQ, et les symboles, de son Guide visuel pour les examens théoriques. Les panneaux et les marques sur la chaussée viennent du ministère des Transports (© Gouvernement du Québec, 2026). La SAAQ précise que ce jeu-questionnaire n’est pas une réplique de l’examen théorique.</p>
       <p class="small">L'examen blanc pige seulement dans les 3 premières catégories, comme le vrai examen.</p>
     </details>
   </section>
